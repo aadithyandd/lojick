@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>LOJICK — Logic & Deduction Race</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@700&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="icon" type="image/png" href="./images/icon.jpg">
+</head>
+<body>
+  <!-- Wooden Desk Join / Login Screen -->
+  <div id="join-screen" class="desk-scene">
+    <div class="desk-pen" aria-hidden="true">
+      <div class="pen-eraser"></div>
+      <div class="pen-clip"></div>
+      <div class="pen-body"></div>
+      <div class="pen-band"></div>
+      <div class="pen-tip"></div>
+    </div>
+
+    <div class="desk-close" aria-hidden="true">✕</div>
+
+    <div class="desk-paperclips" aria-hidden="true">
+      <div class="paperclip clip-1"></div>
+      <div class="paperclip clip-2"></div>
+    </div>
+
+    <div class="clipboard">
+      <div class="binder-clip left-clip" aria-hidden="true">
+        <div class="wire-handle"></div>
+        <div class="clip-body"></div>
+      </div>
+      <div class="binder-clip right-clip" aria-hidden="true">
+        <div class="wire-handle"></div>
+        <div class="clip-body"></div>
+      </div>
+
+      <div class="paper-stack-1" aria-hidden="true"></div>
+      <div class="paper-stack-2" aria-hidden="true"></div>
+
+      <div class="paper-front">
+        <h1 class="paper-title">LOJICK</h1>
+        <p class="paper-sub">WELCOME — OPENING</p>
+        <p class="paper-desc">ENTER YOUR HANDLE, #TAG &amp; ROOM TO JOIN THE RACE!</p>
+
+        <div class="paper-form">
+          <div class="paper-field tag-field">
+            <span class="field-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="#7c6348">
+                <path d="M12 12a4.5 4.5 0 1 0-4.5-4.5A4.5 4.5 0 0 0 12 12Zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5Z"/>
+              </svg>
+            </span>
+            <input type="text" id="username-input" placeholder="USERNAME" maxlength="14" autocomplete="off" />
+            <span class="hash-sep">#</span>
+            <input type="text" id="tag-input" placeholder="0000" maxlength="4" inputmode="numeric" autocomplete="off" />
+            <button type="button" id="rnd-tag-btn" class="paper-rnd-btn" title="Random 4-digit ID">RND</button>
+          </div>
+
+          <div class="paper-field">
+            <span class="field-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="#7c6348">
+                <path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2Zm-7-2a2 2 0 0 1 4 0v2h-4V7Zm3 8.7V18h-2v-2.3a1.5 1.5 0 1 1 2 0Z"/>
+              </svg>
+            </span>
+            <input type="text" id="room-input" placeholder="ROOM CODE (E.G. 0001)" value="0001" maxlength="10" autocomplete="off" />
+          </div>
+
+          <!-- Code Length Selector (4–10 digits) -->
+          <div class="paper-field">
+            <span class="field-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="#7c6348">
+                <path d="M3 5h18v2H3V5Zm0 6h18v2H3v-2Zm0 6h18v2H3v-2Z"/>
+              </svg>
+            </span>
+            <select id="length-select" aria-label="Code length">
+              <option value="4" selected>4-DIGIT CODE (STANDARD)</option>
+              <option value="5">5-DIGIT CODE</option>
+              <option value="6">6-DIGIT CODE</option>
+              <option value="7">7-DIGIT CODE</option>
+              <option value="8">8-DIGIT CODE</option>
+              <option value="9">9-DIGIT CODE</option>
+              <option value="10">10-DIGIT CODE (MAX)</option>
+            </select>
+          </div>
+
+          <button id="join-btn" class="blue-gloss-btn">ENTER LOJICK</button>
+        </div>
+
+        <p class="paper-hint">Your <code>Name#0000</code> is saved locally · Press <code>Esc</code> or <code>~</code> for Boss Key</p>
+
+        <div class="page-curl" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Game Screen (Wooden Desk + Clipboard Interior) -->
+  <div id="game-screen" class="desk-scene hidden">
+    <div class="desk-pen" aria-hidden="true">
+      <div class="pen-eraser"></div>
+      <div class="pen-clip"></div>
+      <div class="pen-body"></div>
+      <div class="pen-band"></div>
+      <div class="pen-tip"></div>
+    </div>
+
+    <div class="desk-paperclips" aria-hidden="true">
+      <div class="paperclip clip-1"></div>
+      <div class="paperclip clip-2"></div>
+    </div>
+
+    <div class="clipboard clipboard-game">
+      <div class="binder-clip left-clip" aria-hidden="true">
+        <div class="wire-handle"></div>
+        <div class="clip-body"></div>
+      </div>
+      <div class="binder-clip right-clip" aria-hidden="true">
+        <div class="wire-handle"></div>
+        <div class="clip-body"></div>
+      </div>
+
+      <div class="paper-stack-1" aria-hidden="true"></div>
+      <div class="paper-stack-2" aria-hidden="true"></div>
+
+      <div class="paper-front paper-game">
+        <header>
+          <div class="brand">LOJICK · <small id="room-label">ROOM</small></div>
+          <div class="header-right">
+            <span id="round-label">Round 1</span>
+            <span id="timer-badge" class="badge">00:00</span>
+            <button id="new-round-btn" class="blue-gloss-btn btn-sm hidden">NEW ROUND</button>
+          </div>
+        </header>
+
+        <div id="panic-banner" class="hidden">
+          <span id="panic-text">SOMEONE CRACKED IT!</span>
+          <strong id="panic-countdown">15s</strong> left to finish!
+        </div>
+
+        <main class="layout">
+          <!-- Left: Your Wordle-Style Number Grid -->
+          <section class="panel board-panel">
+            <div class="panel-header">
+              <h2 id="board-title">CRACK THE 4-DIGIT CODE</h2>
+              <span class="rules">
+                Unique 0–9 ·
+                <b class="bull">■</b> Exact
+                <b class="cow">■</b> Misplaced
+              </span>
+            </div>
+
+            <div id="tile-grid" class="tile-grid"></div>
+
+            <div id="error-msg" class="error-msg"></div>
+
+            <div class="keypad">
+              <div class="keypad-row">
+                <button type="button" class="pixel-btn key-btn" data-key="1">1</button>
+                <button type="button" class="pixel-btn key-btn" data-key="2">2</button>
+                <button type="button" class="pixel-btn key-btn" data-key="3">3</button>
+                <button type="button" class="pixel-btn key-btn" data-key="4">4</button>
+                <button type="button" class="pixel-btn key-btn" data-key="5">5</button>
+              </div>
+              <div class="keypad-row">
+                <button type="button" class="pixel-btn key-btn" data-key="6">6</button>
+                <button type="button" class="pixel-btn key-btn" data-key="7">7</button>
+                <button type="button" class="pixel-btn key-btn" data-key="8">8</button>
+                <button type="button" class="pixel-btn key-btn" data-key="9">9</button>
+                <button type="button" class="pixel-btn key-btn" data-key="0">0</button>
+              </div>
+              <div class="keypad-row">
+                <button type="button" class="pixel-btn key-btn key-wide" data-key="BACK">BACK</button>
+                <button type="button" class="pixel-btn key-btn key-wide" data-key="ENTER">ENTER</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Right: Live Opponents, Round Leaderboard & Global Leaderboard -->
+          <aside class="sidebar">
+            <section class="panel">
+              <div class="panel-header">
+                <h2>LIVE RACE</h2>
+                <span id="player-count" class="badge-small">0/8</span>
+              </div>
+              <div id="live-players" class="player-list"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <h2>ROUND BOARD</h2>
+                <span class="rules">PTS</span>
+              </div>
+              <div id="leaderboard-list" class="leaderboard-list"></div>
+            </section>
+
+            <section class="panel global-panel">
+              <div class="panel-header">
+                <h2>GLOBAL BOARD</h2>
+                <span class="rules">ALL-TIME</span>
+              </div>
+              <div id="global-leaderboard-list" class="leaderboard-list"></div>
+            </section>
+          </aside>
+        </main>
+
+        <div class="page-curl" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Boss Key Disguise Overlay -->
+  <div id="boss-overlay" class="hidden">
+    <div class="boss-doc">
+      <h3>Discrete Structures — Lecture Notes</h3>
+      <p><b>Definition (Bijection):</b> A function f: A → B is bijective if it is both injective (one-to-one) and surjective (onto). Every element of B is paired with exactly one element of A.</p>
+      <p><b>Pigeonhole Principle:</b> If n items are put into m containers, with n &gt; m, then at least one container must contain more than one item.</p>
+      <pre>function isInjective(mapping) {
+  const seen = new Set();
+  for (const val of Object.values(mapping)) {
+    if (seen.has(val)) return false;
+    seen.add(val);
+  }
+  return true;
+}</pre>
+      <p class="boss-hint">Press Esc or ~ to resume.</p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    &copy; ulloor solutions 3033
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
